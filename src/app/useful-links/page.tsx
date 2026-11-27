@@ -3,6 +3,7 @@ import { pageMetadata } from '@/lib/metadata'
 export const metadata = pageMetadata('/useful-links/', 'Useful Links', "Find helpful resources and support organisations recommended by Saarah's Fund.")
 
 const links = [
+  { name: 'Embrace Global', url: 'https://www.embraceglobal.org/', description: 'Providing life-saving warmth for newborn babies through portable, low-cost incubators.' },
   { name: 'See Saw', url: 'https://seesaw.org.uk/', description: 'Support for children and young people dealing with grief.' },
   { name: 'SSNAP', url: 'https://www.ssnap.org.uk/', description: 'Support for the Newborn and their Parents.' },
   { name: 'The Abingdon Group', url: 'https://rda-abingdon.org.uk/', description: 'Riding for the Disabled Association - Abingdon Group.' },

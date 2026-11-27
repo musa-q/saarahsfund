@@ -63,14 +63,10 @@ export default function HomePage() {
           <h3>{video.title}</h3><p>{video.subtitle}</p>
         </article>)}
           <article>
-            <iframe
-              src="https://www.youtube-nocookie.com/embed/Ny8_nsc-rL4"
-              title="Thank You, Saarah's Fund"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-            />
+            <video controls playsInline preload="none" aria-label="Thank You, Saarah's Fund">
+              <source src="/videos/embrace-thank-you-subtitled.mp4" type="video/mp4" />
+              <a href="/videos/embrace-thank-you-subtitled.mp4">Open thank-you video</a>
+            </video>
             <h3>Thank You, Saarah&apos;s Fund</h3>
             <p>A message from Embrace Global</p>
           </article>

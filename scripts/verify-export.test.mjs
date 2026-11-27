@@ -80,8 +80,12 @@ test('Gaza and Sudan each show the three confirmed donation links', async () => 
 test('homepage shows the thank-you video and Sudan retains both project videos', async () => {
   const home = await readFile(join(output, 'index.html'), 'utf8')
   const players = [...home.matchAll(/<(video|iframe)\b[^>]*>/g)]
-  assert.deepEqual(players.map(player => player[1]), ['video', 'video', 'iframe'])
-  assert.ok(players[2][0].includes('https://www.youtube-nocookie.com/embed/Ny8_nsc-rL4'))
+  assert.deepEqual(players.map(player => player[1]), ['video', 'video', 'video'])
+  assert.ok(home.includes('src="/videos/embrace-thank-you-subtitled.mp4"'))
+  assert.ok(!home.includes('Ny8_nsc-rL4'))
+  const supplied = await readFile(join(root, 'public/videos/embrace-thank-you-subtitled.mp4'))
+  const exported = await readFile(join(output, 'videos/embrace-thank-you-subtitled.mp4'))
+  assert.deepEqual(exported, supplied)
   assert.ok(!home.includes('/videos/embraceglobal.mp4'), 'Sudan film belongs on the Sudan appeal')
   const sudan = await readFile(join(output, 'sudan-incubator-appeal/index.html'), 'utf8')
   assert.ok(sudan.includes('src="/videos/embraceglobal.mp4"'))

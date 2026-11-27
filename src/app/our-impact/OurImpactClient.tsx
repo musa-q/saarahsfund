@@ -1,7 +1,6 @@
 'use client'
 import { motion } from 'framer-motion'
 import ImpactMetrics from '@/components/ImpactMetrics'
-import { charityTotals } from '@/content/site'
 
 const timelineEvents = [
   { year: 2015, events: ["Funded 1 conventional incubator at the Imaan Hospital in Syria", "Installed a Play Train in Community Paediatrics at Oxford Children's Hospital", "Provided two bikes and a giant floor mirror for Wheatley Nursery School"] },
@@ -92,17 +91,18 @@ export default function OurImpactClient() {
         {/* Key Stats */}
         <div className="gradient-bg rounded-3xl p-10 text-white text-center mb-16">
           <h2 className="text-2xl font-bold mb-8">Key Impact Statistics</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[
-              { stat: charityTotals.babiesHelped, desc: 'Babies helped across our work' },
-              { stat: '360', desc: 'Children helped annually in Syria (30 per month)' },
-              { stat: '24', desc: 'Lives saved annually per low-cost incubator' },
-            ].map((item) => (
-              <div key={item.stat}>
-                <div className="text-4xl font-extrabold mb-2">{item.stat}</div>
-                <div className="text-white/80 text-sm">{item.desc}</div>
-              </div>
-            ))}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <h3 className="text-xl font-bold mb-4">Low-Cost Incubators</h3>
+              <div className="text-4xl font-extrabold mb-2">24</div>
+              <p className="text-white/80 text-sm">Babies provided with life-saving warmth annually per low-cost incubator</p>
+            </div>
+            <div>
+              <h3 className="text-xl font-bold mb-4">Conventional Incubators</h3>
+              <div className="text-4xl font-extrabold mb-2">300</div>
+              <p className="text-white/80 text-sm">Babies helped annually at Imaan Hospital in Syria</p>
+              <p className="text-white/80 text-sm mt-4">Our conventional incubators help hundreds of babies annually, including these 300 in Syria.</p>
+            </div>
           </div>
         </div>
 
